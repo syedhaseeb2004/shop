@@ -4,7 +4,7 @@ A small online fashion shop built with plain **HTML, CSS and JavaScript** while 
 
 ## Features
 
-- Product grid with clothes, shoes and jewellery for men and women
+- Product grid with clothes, shoes, football jerseys and jewellery for men and women
 - Hero banner with an automatic slideshow
 - Side menu with category filters
 - Live search
