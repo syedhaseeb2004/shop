@@ -89,8 +89,9 @@ body {
     gap: 25px;
 }
 
-/* The ☰ button is hidden on big screens */
-.menu-toggle {
+/* The ☰ button and the side menu's header are hidden on big screens */
+.menu-toggle,
+.menu-header {
     display: none;
 }
 
@@ -909,9 +910,14 @@ footer {
         margin-bottom: 0;
     }
 
-    /* ----- Drop-down menu ----- */
+    /* ----- Side menu (slides in from the LEFT) ----- */
 
-    /* Show the ☰ button */
+    /* Keep the logo right next to the ☰ button */
+    .logo {
+        margin-right: auto;             /* push everything after it to the right */
+    }
+
+    /* Show the ☰ button, on the left of the logo */
     .menu-toggle {
         display: block;
         width: 40px;
@@ -924,28 +930,48 @@ footer {
         cursor: pointer;
     }
 
-    /* The links become a drop-down panel under the nav bar, closed at first */
+    /* The links become a tall panel on the left edge of the screen */
     .nav-menu {
-        position: absolute;             /* placed relative to the nav bar */
-        top: 100%;                      /* right below the nav bar */
+        position: fixed;                /* stays in place even when you scroll */
+        top: 0;
         left: 0;
-        right: 0;
+        width: 75%;
+        max-width: 280px;
+        height: 100vh;                  /* full screen height */
         flex-direction: column;         /* links one under another */
         gap: 0;
         background-color: #1e293b;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        max-height: 0;                  /* closed: zero height */
-        overflow: hidden;               /* hide the links while closed */
-        transition: max-height 0.3s ease;   /* smooth open/close */
+        transform: translateX(-100%);   /* closed: pushed off the LEFT edge */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .nav-menu.open {
-        max-height: 300px;              /* open: tall enough for all links */
+        transform: translateX(0);       /* open: slide into view */
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5);   /* a huge shadow darkens the rest of the page */
+    }
+
+    /* "Menu" title + ✕ at the top of the side menu */
+    .menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 20px;
+        color: #f59e0b;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .menu-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
     }
 
     .nav-menu a {
-        padding: 14px 20px;
-        font-size: 16px;
+        padding: 16px 20px;
+        font-size: 17px;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 }

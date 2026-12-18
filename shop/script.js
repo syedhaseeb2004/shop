@@ -614,33 +614,26 @@ cartOverlay.addEventListener("click", closeLikes);   // clicking the dark backgr
 
 
 // ===================================================
-// 17. DROP-DOWN MENU (phones)
+// 17. SIDE MENU (phones): slides in from the left
 // ===================================================
 const menuToggle = document.getElementById("menu-toggle");
 const navMenu    = document.getElementById("nav-menu");
 
 function openMenu() {
     navMenu.classList.add("open");
-    menuToggle.textContent = "✕";                          // ☰ becomes ✕
     menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Close menu");
 }
 
 function closeMenu() {
     navMenu.classList.remove("open");
-    menuToggle.textContent = "☰";
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open menu");
 }
 
-// Tap ☰ to open, tap ✕ to close
-menuToggle.addEventListener("click", function () {
-    if (navMenu.classList.contains("open")) {
-        closeMenu();
-    } else {
-        openMenu();
-    }
-});
+// Tap ☰ to open
+menuToggle.addEventListener("click", openMenu);
+
+// Tap ✕ inside the menu to close
+document.getElementById("menu-close").addEventListener("click", closeMenu);
 
 // Close the menu after choosing a link
 navMenu.addEventListener("click", function (event) {
@@ -649,9 +642,9 @@ navMenu.addEventListener("click", function (event) {
     }
 });
 
-// Close the menu when tapping anywhere else on the page
+// Close the menu when tapping anywhere outside it (on the dark area)
 document.addEventListener("click", function (event) {
-    if (!event.target.closest(".nav-links")) {
+    if (!event.target.closest(".nav-menu") && !event.target.closest(".menu-toggle")) {
         closeMenu();
     }
 });
