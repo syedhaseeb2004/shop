@@ -2,6 +2,8 @@
 
 My code from learning **HTML, CSS and JavaScript** from the beginning.
 
+**Live shop:** https://syedhaseeb2004.github.io/shop/
+
 ## What's inside
 
 | Folder / file | What it is |

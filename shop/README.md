@@ -13,7 +13,11 @@ A small online fashion shop built with plain **HTML, CSS and JavaScript** while 
 - Cart and likes are saved in the browser (`localStorage`)
 - Works on phones and laptops
 
-## How to run
+## Live website
+
+👉 **https://syedhaseeb2004.github.io/shop/**
+
+## How to run on your computer
 
 Download the files and open `index.html` in your browser. No installation needed.
 
