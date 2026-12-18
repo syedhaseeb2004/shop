@@ -18,11 +18,18 @@
         </form>
 
         <nav class="nav-links">
-            <a href="#">Home</a>
-            <a href="#products">Products</a>
-            <a href="#">Contact</a>
+            <!-- On phones these links move into a drop-down menu -->
+            <div class="nav-menu" id="nav-menu">
+                <a href="#">Home</a>
+                <a href="#products">Products</a>
+                <a href="#">Contact</a>
+            </div>
+
             <a href="#" class="like-nav" id="open-likes" title="Liked products">❤️ <span id="like-count">0</span></a>
             <a href="#" class="cart-btn" id="open-cart">🛍️ Cart <span id="cart-count">0</span></a>
+
+            <!-- ☰ button: only visible on phones -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
         </nav>
     </header>
 

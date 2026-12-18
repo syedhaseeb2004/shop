@@ -614,7 +614,51 @@ cartOverlay.addEventListener("click", closeLikes);   // clicking the dark backgr
 
 
 // ===================================================
-// 17. START
+// 17. DROP-DOWN MENU (phones)
+// ===================================================
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu    = document.getElementById("nav-menu");
+
+function openMenu() {
+    navMenu.classList.add("open");
+    menuToggle.textContent = "✕";                          // ☰ becomes ✕
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close menu");
+}
+
+function closeMenu() {
+    navMenu.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+}
+
+// Tap ☰ to open, tap ✕ to close
+menuToggle.addEventListener("click", function () {
+    if (navMenu.classList.contains("open")) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+});
+
+// Close the menu after choosing a link
+navMenu.addEventListener("click", function (event) {
+    if (event.target.closest("a")) {
+        closeMenu();
+    }
+});
+
+// Close the menu when tapping anywhere else on the page
+document.addEventListener("click", function (event) {
+    if (!event.target.closest(".nav-links")) {
+        closeMenu();
+    }
+});
+
+
+// ===================================================
+// 18. START
 // ===================================================
 goToSlide(0);         // show the first slide and color its dot
 startAutoPlay();      // start changing slides

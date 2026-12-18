@@ -83,6 +83,17 @@ body {
     align-items: center;
 }
 
+/* Home, Products, Contact: a normal row on big screens */
+.nav-menu {
+    display: flex;
+    gap: 25px;
+}
+
+/* The ☰ button is hidden on big screens */
+.menu-toggle {
+    display: none;
+}
+
 .nav-links a {
     color: white;
     text-decoration: none;
@@ -896,5 +907,45 @@ footer {
         white-space: nowrap;
         gap: 8px;
         margin-bottom: 0;
+    }
+
+    /* ----- Drop-down menu ----- */
+
+    /* Show the ☰ button */
+    .menu-toggle {
+        display: block;
+        width: 40px;
+        height: 40px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        background: none;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    /* The links become a drop-down panel under the nav bar, closed at first */
+    .nav-menu {
+        position: absolute;             /* placed relative to the nav bar */
+        top: 100%;                      /* right below the nav bar */
+        left: 0;
+        right: 0;
+        flex-direction: column;         /* links one under another */
+        gap: 0;
+        background-color: #1e293b;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        max-height: 0;                  /* closed: zero height */
+        overflow: hidden;               /* hide the links while closed */
+        transition: max-height 0.3s ease;   /* smooth open/close */
+    }
+
+    .nav-menu.open {
+        max-height: 300px;              /* open: tall enough for all links */
+    }
+
+    .nav-menu a {
+        padding: 14px 20px;
+        font-size: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 }
