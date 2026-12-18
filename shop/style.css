@@ -912,9 +912,9 @@ footer {
 
     /* ----- Side menu (slides in from the LEFT) ----- */
 
-    /* Keep the logo right next to the ☰ button */
+    /* The logo gets the whole first row; ☰, ❤️ and Cart go on the row below */
     .logo {
-        margin-right: auto;             /* push everything after it to the right */
+        width: 100%;
     }
 
     /* Show the ☰ button, on the left of the logo */
