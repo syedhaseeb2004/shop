@@ -1,288 +1,343 @@
 <!DOCTYPE html>
+<!-- DOCTYPE tells the browser: "this is a modern HTML5 page" -->
 <html lang="en">
+
+<!-- ===================== HEAD ===================== -->
+<!-- The head holds information ABOUT the page. Nothing here shows on the page itself. -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iconic Fashion</title>
+    <meta charset="UTF-8">                                                  <!-- lets you use any letters/emoji: اردو ✓ 😀 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- makes the page fit phone screens -->
+    <meta name="description" content="My HTML practice page">               <!-- the description Google shows -->
+    <title>My HTML Practice Page</title>                                     <!-- the text on the browser tab -->
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
+     <script src="script.js"></script> 
+<!-- ===================== BODY ===================== -->
+<!-- Everything inside body is what the visitor SEES -->
 <body>
 
-        <header class="navbar">
-        <a href="#" class="logo">🛒 Iconic <span>Fashion</span></a>
+    <!-- ========== 1. PAGE LAYOUT (semantic elements) ========== -->
+    <!-- These tags describe the PURPOSE of each part of the page -->
 
-        <form class="search-box" id="search-form">
-            <input type="text" class="search" id="search-input" placeholder="Search products...">
-            <button type="submit">🔍</button>
-        </form>
-
-        <nav class="nav-links">
-            <a href="#">Home</a>
-            <a href="#products">Products</a>
-            <a href="#">Contact</a>
-            <a href="#" class="like-nav" id="open-likes" title="Liked products">❤️ <span id="like-count">0</span></a>
-            <a href="#" class="cart-btn" id="open-cart">🛍️ Cart <span id="cart-count">0</span></a>
+    <header>                                    <!-- top of the page: logo, title -->
+        <h1>My HTML Practice Page</h1>
+        <nav>                                   <!-- the navigation menu -->
+            <a href="#headings">Headings</a> |
+            <a href="#text">Text</a> |
+            <a href="#lists">Lists</a> |
+            <a href="#tables">Tables</a> |
+            <a href="#forms">Forms</a> |
+            <a href="#media">Media</a>
         </nav>
     </header>
 
-    <!-- ===== HERO BANNER ===== -->
-    <section class="hero">
-        <div class="hero-inner">
+    <main>                                      <!-- the main content (only one per page) -->
 
-            <!-- Left side: text, buttons, small pictures of all products -->
-            <div class="hero-text">
-                <span class="hero-tag">✨ New Collection 2026</span>
-                <h1>Discover Your <span>Iconic</span> Style</h1>
-                <p>Clothes, shoes and jewellery for men and women, all in one place.</p>
+        <!-- ========== 2. HEADINGS ========== -->
+        <section id="headings">                 <!-- a section groups related content; id lets links jump here -->
+            <h2>1. Headings</h2>
+            <!-- h1 is the biggest and most important, h6 is the smallest -->
+            <h1>color: red;</h1>
+            <h2>color: blue;</h2>
+            <h3>color: green;</h3>
+            <h4>color: purple;</h4>
+            <h5>color: orange;</h5>
+            <h6>color: pink;</h6>
+        </section>
 
-                <div class="hero-buttons">
-                    <a href="#products" class="btn-primary">Shop Now</a>
-                    <a href="#products" class="btn-secondary" id="hero-jewellery">View Jewellery</a>
-                </div>
+        <hr>   <!-- a horizontal line that separates content (no closing tag) -->
 
-                <p class="hero-label">All our products:</p>
-                <div class="hero-products" id="hero-products">
-                    <!-- JavaScript puts a small picture of every product here -->
-                </div>
-            </div>
+        <!-- ========== 3. TEXT AND FORMATTING ========== -->
+        <section id="text">
+            <h2>2. Text and Formatting</h2>
 
-            <!-- Right side: the SLIDESHOW -->
-            <div class="hero-image">
-                <div class="slider" id="slider">
+            <p>This is a paragraph. Browsers ignore extra     spaces
+               and new lines inside a paragraph.</p>
 
-                    <!-- All slides sit side by side in one long row. JavaScript slides the row left/right. -->
-                    <div class="slides" id="slides">
+            <p>To break a line, use br.<br>This sentence starts on a new line.</p>
 
-                        <div class="slide">
-                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&h=850&fit=crop" alt="Woman holding shopping bags">
-                            <div class="slide-caption">
-                                <p>New Collection 2026</p>
-                                <button data-category="All">Shop All →</button>
-                            </div>
-                        </div>
+            <p><strong>strong</strong> = important (bold)</p>
+            <p><b>b</b> = bold, with no extra meaning</p>
+            <p><em>em</em> = emphasis (italic)</p>
+            <p><i>i</i> = italic, with no extra meaning</p>
+            <p><u>u</u> = underline</p>
+            <p><mark>mark</mark> = highlighted text</p>
+            <p><small>small</small> = small print</p>
+            <p><del>del</del> = deleted text, <ins>ins</ins> = inserted text</p>
+            <p>H<sub>2</sub>O uses sub (subscript), x<sup>2</sup> uses sup (superscript)</p>
+            <p><abbr title="HyperText Markup Language">HTML</abbr> = abbr (hover over it with your mouse!)</p>
+            <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (kbd = keyboard key)</p>
+            <p>Inline code: <code>&lt;p&gt;Hello&lt;/p&gt;</code></p>
+            <p>The meeting is at <time datetime="2026-12-20">20 December</time>.</p>
+            <p>A <span>span</span> is an invisible box around a few words (useful later with CSS).</p>
 
-                        <div class="slide">
-                            <img src="https://images.unsplash.com/photo-1617114919297-3c8ddb01f599?w=700&h=850&fit=crop" alt="Man in a brown jacket and jeans">
-                            <div class="slide-caption">
-                                <p>Men's Fashion</p>
-                                <button data-category="Clothes">Shop Clothes →</button>
-                            </div>
-                        </div>
+            <blockquote>
+                "This is a blockquote: a long quote from someone else."
+            </blockquote>
 
-                        <div class="slide">
-                            <img src="https://images.unsplash.com/photo-1633810542706-90e5ff7557be?w=700&h=850&fit=crop" alt="Woman wearing a gold chain and bracelet">
-                            <div class="slide-caption">
-                                <p>Gold Jewellery</p>
-                                <button data-search="jewellery">Shop Jewellery →</button>
-                            </div>
-                        </div>
+            <p><q>q is a short quote inside a sentence.</q></p>
 
-                        <div class="slide">
-                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&h=850&fit=crop" alt="Red running sneaker">
-                            <div class="slide-caption">
-                                <p>Running Sneakers</p>
-                                <button data-category="Shoes">Shop Shoes →</button>
-                            </div>
-                        </div>
+            <!-- pre keeps the spaces and line breaks exactly as you type them -->
+            <pre>
+pre   keeps    spaces
+      and
+         line breaks
+            </pre>
 
-                    </div>
+            <address>
+                address: Haseeb, Karachi, Pakistan
+            </address>
 
-                    <!-- Arrows -->
-                    <button class="slider-arrow prev" id="slide-prev" aria-label="Previous slide">‹</button>
-                    <button class="slider-arrow next" id="slide-next" aria-label="Next slide">›</button>
+            <!-- Special characters (entities) -->
+            <p>&lt; less than, &gt; greater than, &amp; ampersand, &copy; copyright, &nbsp;non-breaking space</p>
+        </section>
 
-                    <!-- Dots: JavaScript makes one dot per slide -->
-                    <div class="slider-dots" id="slider-dots"></div>
-                </div>
+        <hr>
 
-                <div class="hero-badge">🛍️ <strong id="hero-count">0</strong> products</div>
-            </div>
+        <!-- ========== 4. LINKS ========== -->
+        <section id="links">
+            <h2>3. Links</h2>
+            <p><a href="https://www.google.com">Go to Google</a> (opens in the same tab)</p>
+            <p><a href="https://www.google.com" target="_blank">Go to Google in a new tab</a></p>
+            <p><a href="#headings">Jump to the Headings section</a> (a link on the same page)</p>
+            <p><a href="mailto:someone@example.com">Send an email</a></p>
+            <p><a href="tel:+920000000000">Call a phone number</a></p>
+        </section>
 
-        </div>
-    </section>
+        <hr>
 
-    <main>
-        <h2 class="section-title" id="products">Our Products</h2>
+        <!-- ========== 5. IMAGES ========== -->
+        <section id="images">
+            <h2>4. Images</h2>
+            <!-- img has no closing tag. alt describes the image (very important!) -->
+            <img src="https://picsum.photos/300/200" alt="A random photo" width="300" height="200">
 
-        <!-- 2 columns: side menu on the left, products on the right -->
-        <div class="shop-layout">
+            <!-- figure + figcaption = an image with a caption -->
+            <figure>
+                <img src="https://picsum.photos/250/150" alt="Another random photo" width="250" height="150">
+                <figcaption>This is a figcaption under the image.</figcaption>
+            </figure>
+        </section>
 
-        <!-- ===== SIDE MENU ===== -->
-        <aside class="sidebar">
-            <h3>Categories</h3>
-            <ul class="category-list" id="category-list">
-                <!-- JavaScript puts the category buttons here -->
+        <hr>
+
+        <!-- ========== 6. LISTS ========== -->
+        <section id="lists">
+            <h2>5. Lists</h2>
+
+            <h3>Unordered list (ul): bullet points</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
             </ul>
 
-            <h3 class="sidebar-products-title">All Products</h3>
-            <ul class="sidebar-products" id="sidebar-products">
-                <!-- JavaScript puts the list of products here -->
+            <h3>Ordered list (ol): numbers</h3>
+            <ol>
+                <li>Learn HTML</li>
+                <li>Learn CSS</li>
+                <li>Build a website</li>
+            </ol>
+
+            <h3>Nested list (a list inside a list)</h3>
+            <ul>
+                <li>Frontend
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                </li>
+                <li>Backend</li>
             </ul>
-        </aside>
 
-        <div class="products">
+            <h3>Description list (dl): a term and its meaning</h3>
+            <dl>
+                <dt>HTML</dt>
+                <dd>The structure of a web page</dd>
+                <dt>CSS</dt>
+                <dd>The style of a web page</dd>
+            </dl>
+        </section>
 
-            <!-- ===== CLOTHES ===== -->
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" alt="White T-Shirt">
-                <span class="category">Clothes</span>
-                <h3>Classic White T-Shirt</h3>
-                <p class="price">Rs. 1200</p>
-                <button>Add to Cart</button>
+        <hr>
+
+        <!-- ========== 7. TABLES ========== -->
+        <section id="tables">
+            <h2>6. Tables</h2>
+            <table border="1">
+                <caption>Student Marks</caption>   <!-- the table title -->
+                <thead>                             <!-- the header part -->
+                    <tr>                            <!-- tr = table row -->
+                        <th>Name</th>               <!-- th = header cell (bold) -->
+                        <th>Subject</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody>                             <!-- the main data -->
+                    <tr>
+                        <td>Ali</td>                <!-- td = normal cell -->
+                        <td>Math</td>
+                        <td>85</td>
+                    </tr>
+                    <tr>
+                        <td>Sara</td>
+                        <td>English</td>
+                        <td>92</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">Two cells merged (colspan)</td>
+                        <td>77</td>
+                    </tr>
+                </tbody>
+                <tfoot>                             <!-- the footer part -->
+                    <tr>
+                        <td colspan="2">Total</td>
+                        <td>254</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <hr>
+
+        <!-- ========== 8. FORMS ========== -->
+        <section id="forms">
+            <h2>7. Forms</h2>
+            <!-- action = where the data is sent. "#" means nowhere, for practice -->
+            <form action="#" method="post">
+
+                <fieldset>                          <!-- draws a box around a group of fields -->
+                    <legend>Personal Info</legend>  <!-- the title of the box -->
+
+                    <!-- label "for" must match the input "id". Clicking the label focuses the input -->
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    <br><br>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com">
+                    <br><br>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password">
+                    <br><br>
+
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" min="1" max="100">
+                    <br><br>
+
+                    <label for="dob">Date of birth:</label>
+                    <input type="date" id="dob" name="dob">
+                    <br><br>
+
+                    <label for="color">Favorite color:</label>
+                    <input type="color" id="color" name="color">
+                    <br><br>
+
+                    <label for="level">Skill level:</label>
+                    <input type="range" id="level" name="level" min="0" max="10">
+                    <br><br>
+
+                    <label for="photo">Upload a photo:</label>
+                    <input type="file" id="photo" name="photo">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Choices</legend>
+
+                    <p>Gender (radio: choose only ONE):</p>
+                    <input type="radio" id="male" name="gender" value="male">
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="female">
+                    <label for="female">Female</label>
+
+                    <p>Skills (checkbox: choose MANY):</p>
+                    <input type="checkbox" id="html" name="skills" value="html">
+                    <label for="html">HTML</label>
+                    <input type="checkbox" id="css" name="skills" value="css">
+                    <label for="css">CSS</label>
+                    <br><br>
+
+                    <label for="city">City (select = dropdown):</label>
+                    <select id="city" name="city">
+                        <option value="">-- choose --</option>
+                        <option value="karachi">Karachi</option>
+                        <option value="lahore">Lahore</option>
+                        <option value="islamabad">Islamabad</option>
+                    </select>
+                    <br><br>
+
+                    <label for="message">Message (textarea = big text box):</label><br>
+                    <textarea id="message" name="message" rows="4" cols="40" placeholder="Write something..."></textarea>
+                </fieldset>
+
+                <br>
+                <button type="submit">Submit</button>   <!-- sends the form -->
+                <button type="reset">Reset</button>     <!-- clears the form -->
+            </form>
+        </section>
+
+        <hr>
+
+        <!-- ========== 9. MEDIA ========== -->
+        <section id="media">
+            <h2>8. Audio, Video, and iframe</h2>
+
+            <h3>Video</h3>
+            <!-- controls = show play/pause buttons -->
+            <video width="320" controls>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+
+            <h3>Audio</h3>
+            <audio controls>
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+
+            <h3>iframe (a small web page inside your page)</h3>
+            <iframe srcdoc="<h3>Hello from inside an iframe!</h3>" width="300" height="100" title="Example iframe"></iframe>
+        </section>
+
+        <hr>
+
+        <!-- ========== 10. OTHER USEFUL ELEMENTS ========== -->
+        <section id="other">
+            <h2>9. Other Useful Elements</h2>
+
+            <h3>details and summary (click to open and close)</h3>
+            <details>
+                <summary>Click me!</summary>
+                <p>This text was hidden. Nice, right? 🎉</p>
+            </details>
+
+            <h3>progress and meter</h3>
+            <label for="download">Download:</label>
+            <progress id="download" value="70" max="100">70%</progress>
+            <br>
+            <label for="battery">Battery:</label>
+            <meter id="battery" value="0.3" min="0" max="1">30%</meter>
+
+            <h3>div: a box for grouping content (we'll style it with CSS later)</h3>
+            <div>
+                <p>I am a paragraph inside a div.</p>
             </div>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=400&fit=crop" alt="Blue Jeans">
-                <span class="category">Clothes</span>
-                <h3>Denim Jeans</h3>
-                <p class="price">Rs. 3500</p>
-                <button>Add to Cart</button>
-            </div>
+            <h3>article and aside</h3>
+            <article>                       <!-- content that makes sense on its own, like a blog post -->
+                <h4>My First Blog Post</h4>
+                <p>Today I learned many HTML elements!</p>
+            </article>
+            <aside>                         <!-- side content, like a sidebar -->
+                <p>Tip: practice every day for 30 minutes.</p>
+            </aside>
+        </section>
 
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop" alt="Black Leather Jacket">
-                <span class="category">Clothes</span>
-                <h3>Leather Jacket</h3>
-                <p class="price">Rs. 9500</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop" alt="Gray Hoodie">
-                <span class="category">Clothes</span>
-                <h3>Gray Hoodie</h3>
-                <p class="price">Rs. 2800</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=400&fit=crop" alt="Blue Shirt">
-                <span class="category">Clothes</span>
-                <h3>Casual Blue Shirt</h3>
-                <p class="price">Rs. 2200</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=400&fit=crop" alt="Red Dress">
-                <span class="category">Clothes</span>
-                <h3>Red Party Dress</h3>
-                <p class="price">Rs. 6500</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&h=400&fit=crop" alt="White Kurta">
-                <span class="category">Clothes</span>
-                <h3>White Kurta</h3>
-                <p class="price">Rs. 4500</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <!-- ===== SHOES ===== -->
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" alt="Red Sneakers">
-                <span class="category">Shoes</span>
-                <h3>Running Sneakers</h3>
-                <p class="price">Rs. 4000</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <!-- ===== JEWELLERY: WOMEN ===== -->
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400&h=400&fit=crop" alt="Gold necklace set">
-                <span class="category">Jewellery · Women</span>
-                <h3>Gold Necklace Set</h3>
-                <p class="price">Rs. 18000</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=400&fit=crop" alt="Blue stone earrings">
-                <span class="category">Jewellery · Women</span>
-                <h3>Sapphire Earrings</h3>
-                <p class="price">Rs. 7500</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400&h=400&fit=crop" alt="Pink stone ring">
-                <span class="category">Jewellery · Women</span>
-                <h3>Pink Stone Ring</h3>
-                <p class="price">Rs. 5500</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <!-- ===== JEWELLERY: MEN ===== -->
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1613498510372-8901cad084a2?w=400&h=400&fit=crop" alt="Man wearing a gold chain">
-                <span class="category">Jewellery · Men</span>
-                <h3>Gold Chain Necklace</h3>
-                <p class="price">Rs. 12000</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1612473078715-923c0069e0c2?w=400&h=400&fit=crop" alt="Man wearing a gold bracelet">
-                <span class="category">Jewellery · Men</span>
-                <h3>Gold Bracelet</h3>
-                <p class="price">Rs. 6000</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?w=400&h=400&fit=crop" alt="Gold band rings">
-                <span class="category">Jewellery · Men</span>
-                <h3>Gold Band Ring</h3>
-                <p class="price">Rs. 4500</p>
-                <button>Add to Cart</button>
-            </div>
-
-        </div>
-
-        </div> <!-- end of shop-layout -->
-
-        <!-- Shown only when the search finds nothing -->
-        <p class="no-results" id="no-results" hidden>No products found 😕 Try another word.</p>
     </main>
 
-    <!-- ===== CART PANEL (hidden until you click "Cart") ===== -->
-    <div class="cart-overlay" id="cart-overlay"></div>   <!-- dark background behind the panel -->
-
-    <aside class="cart-panel" id="cart-panel">
-        <div class="cart-header">
-            <h2>Your Cart</h2>
-            <button id="close-cart">✕</button>
-        </div>
-
-        <div id="cart-items">
-            <!-- JavaScript puts the cart items here -->
-        </div>
-
-        <div class="cart-footer">
-            <p>Total: <strong id="cart-total">Rs. 0</strong></p>
-            <button id="checkout-btn">Checkout</button>
-        </div>
-    </aside>
-
-    <!-- ===== LIKES PANEL (hidden until you click ❤️) ===== -->
-    <aside class="cart-panel" id="like-panel">
-        <div class="cart-header">
-            <h2>❤️ Liked Products</h2>
-            <button class="close-panel" id="close-likes">✕</button>
-        </div>
-
-        <div class="panel-items" id="like-items">
-            <!-- JavaScript puts the liked products here -->
-        </div>
-    </aside>
-
-    <!-- ===== MESSAGE BOX ("... added to cart") ===== -->
-    <div class="toast" id="toast"></div>
-
-    <footer>
-        <p>&copy; 2026 Iconic Fashion</p>
+    <!-- ========== FOOTER ========== -->
+    <footer>                                    <!-- bottom of the page -->
+        <p>&copy; 2026 Haseeb. Made while learning HTML.</p>
     </footer>
 
 </body>

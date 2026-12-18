@@ -1,28 +1,16 @@
-# Iconic Fashion 🛒
+# Iconic Fashion + Web Development Practice
 
-A small online fashion shop built with plain **HTML, CSS and JavaScript** while learning web development.
+My code from learning **HTML, CSS and JavaScript** from the beginning.
 
-## Features
+## What's inside
 
-- Product grid with clothes, shoes and jewellery for men and women
-- Hero banner with an automatic slideshow
-- Side menu with category filters
-- Live search
-- Shopping cart that slides in from the side, with quantities and total
-- Like (wishlist) button on every product
-- Cart and likes are saved in the browser (`localStorage`)
-- Works on phones and laptops
+| Folder / file | What it is |
+|---|---|
+| [`shop/`](shop/) | **Iconic Fashion**: an online fashion shop with a cart, search, category filters, a slideshow and likes. See [shop/README.md](shop/README.md). |
+| `index.html` | HTML practice: almost every common HTML element, with comments explaining each one |
+| `style.css` | CSS practice: my first CSS rules |
+| `script.js` | JavaScript practice: variables, math and the console |
 
 ## How to run
 
-Download the files and open `index.html` in your browser. No installation needed.
-
-## Files
-
-| File | What it contains |
-|---|---|
-| `index.html` | The page structure |
-| `style.css` | The design |
-| `script.js` | Cart, search, filters, slideshow and likes |
-
-Product photos are from [Unsplash](https://unsplash.com).
+Download the files and open any `index.html` in your browser. No installation needed.
