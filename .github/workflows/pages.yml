@@ -1,4 +1,4 @@
-# Publishes ONLY the shop/ folder to GitHub Pages.
+# Publishes the portfolio and shop/ project to GitHub Pages.
 # Runs automatically every time you push to the main branch.
 name: Publish shop website
 
@@ -27,6 +27,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: shop          # only this folder becomes the website
+          path: .             # portfolio at the root, shop under /shop/
       - id: deployment
         uses: actions/deploy-pages@v4

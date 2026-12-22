@@ -1,344 +1,138 @@
 <!DOCTYPE html>
-<!-- DOCTYPE tells the browser: "this is a modern HTML5 page" -->
 <html lang="en">
-
-<!-- ===================== HEAD ===================== -->
-<!-- The head holds information ABOUT the page. Nothing here shows on the page itself. -->
 <head>
-    <meta charset="UTF-8">                                                  <!-- lets you use any letters/emoji: اردو ✓ 😀 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- makes the page fit phone screens -->
-    <meta name="description" content="My HTML practice page">               <!-- the description Google shows -->
-    <title>My HTML Practice Page</title>                                     <!-- the text on the browser tab -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Haseeb is a Computer Science graduate and Full Stack Intern at Zeeztech, building thoughtful web experiences.">
+    <meta name="theme-color" content="#10110f">
+    <title>Haseeb — Computer Science Graduate &amp; Full Stack Intern</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-     <script src="script.js"></script> 
-<!-- ===================== BODY ===================== -->
-<!-- Everything inside body is what the visitor SEES -->
+    <script src="script.js" defer></script>
+</head>
 <body>
-
-    <!-- ========== 1. PAGE LAYOUT (semantic elements) ========== -->
-    <!-- These tags describe the PURPOSE of each part of the page -->
-
-    <header>                                    <!-- top of the page: logo, title -->
-        <h1>My HTML Practice Page</h1>
-        <nav>                                   <!-- the navigation menu -->
-            <a href="#headings">Headings</a> |
-            <a href="#text">Text</a> |
-            <a href="#lists">Lists</a> |
-            <a href="#tables">Tables</a> |
-            <a href="#forms">Forms</a> |
-            <a href="#media">Media</a>
+    <header class="site-header">
+        <a class="wordmark" href="#home" aria-label="Haseeb, home">Haseeb<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span><span class="sr-only">Toggle navigation</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <a class="nav-cta" href="#projects">My work <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 
-    <main>                                      <!-- the main content (only one per page) -->
-
-        <!-- ========== 2. HEADINGS ========== -->
-        <section id="headings">                 <!-- a section groups related content; id lets links jump here -->
-            <h2>1. Headings</h2>
-            <!-- h1 is the biggest and most important, h6 is the smallest -->
-            <h1>color: red;</h1>
-            <h2>color: blue;</h2>
-            <h3>color: green;</h3>
-            <h4>color: purple;</h4>
-            <h5>color: orange;</h5>
-            <h6>color: pink;</h6>
-        </section>
-
-        <hr>   <!-- a horizontal line that separates content (no closing tag) -->
-
-        <!-- ========== 3. TEXT AND FORMATTING ========== -->
-        <section id="text">
-            <h2>2. Text and Formatting</h2>
-
-            <p>This is a paragraph. Browsers ignore extra     spaces
-               and new lines inside a paragraph.</p>
-
-            <p>To break a line, use br.<br>This sentence starts on a new line.</p>
-
-            <p><strong>strong</strong> = important (bold)</p>
-            <p><b>b</b> = bold, with no extra meaning</p>
-            <p><em>em</em> = emphasis (italic)</p>
-            <p><i>i</i> = italic, with no extra meaning</p>
-            <p><u>u</u> = underline</p>
-            <p><mark>mark</mark> = highlighted text</p>
-            <p><small>small</small> = small print</p>
-            <p><del>del</del> = deleted text, <ins>ins</ins> = inserted text</p>
-            <p>H<sub>2</sub>O uses sub (subscript), x<sup>2</sup> uses sup (superscript)</p>
-            <p><abbr title="HyperText Markup Language">HTML</abbr> = abbr (hover over it with your mouse!)</p>
-            <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (kbd = keyboard key)</p>
-            <p>Inline code: <code>&lt;p&gt;Hello&lt;/p&gt;</code></p>
-            <p>The meeting is at <time datetime="2026-12-20">20 December</time>.</p>
-            <p>A <span>span</span> is an invisible box around a few words (useful later with CSS).</p>
-
-            <blockquote>
-                "This is a blockquote: a long quote from someone else."
-            </blockquote>
-
-            <p><q>q is a short quote inside a sentence.</q></p>
-
-            <!-- pre keeps the spaces and line breaks exactly as you type them -->
-            <pre>
-pre   keeps    spaces
-      and
-         line breaks
-            </pre>
-
-            <address>
-                address: Haseeb, Karachi, Pakistan
-            </address>
-
-            <!-- Special characters (entities) -->
-            <p>&lt; less than, &gt; greater than, &amp; ampersand, &copy; copyright, &nbsp;non-breaking space</p>
-        </section>
-
-        <hr>
-
-        <!-- ========== 4. LINKS ========== -->
-        <section id="links">
-            <h2>3. Links</h2>
-            <p><a href="https://www.google.com">Go to Google</a> (opens in the same tab)</p>
-            <p><a href="https://www.google.com" target="_blank">Go to Google in a new tab</a></p>
-            <p><a href="#headings">Jump to the Headings section</a> (a link on the same page)</p>
-            <p><a href="mailto:someone@example.com">Send an email</a></p>
-            <p><a href="tel:+920000000000">Call a phone number</a></p>
-        </section>
-
-        <hr>
-
-        <!-- ========== 5. IMAGES ========== -->
-        <section id="images">
-            <h2>4. Images</h2>
-            <!-- img has no closing tag. alt describes the image (very important!) -->
-            <img src="https://picsum.photos/300/200" alt="A random photo" width="300" height="200">
-
-            <!-- figure + figcaption = an image with a caption -->
-            <figure>
-                <img src="https://picsum.photos/250/150" alt="Another random photo" width="250" height="150">
-                <figcaption>This is a figcaption under the image.</figcaption>
-            </figure>
-        </section>
-
-        <hr>
-
-        <!-- ========== 6. LISTS ========== -->
-        <section id="lists">
-            <h2>5. Lists</h2>
-
-            <h3>Unordered list (ul): bullet points</h3>
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-            </ul>
-
-            <h3>Ordered list (ol): numbers</h3>
-            <ol>
-                <li>Learn HTML</li>
-                <li>Learn CSS</li>
-                <li>Build a website</li>
-            </ol>
-
-            <h3>Nested list (a list inside a list)</h3>
-            <ul>
-                <li>Frontend
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                    </ul>
-                </li>
-                <li>Backend</li>
-            </ul>
-
-            <h3>Description list (dl): a term and its meaning</h3>
-            <dl>
-                <dt>HTML</dt>
-                <dd>The structure of a web page</dd>
-                <dt>CSS</dt>
-                <dd>The style of a web page</dd>
-            </dl>
-        </section>
-
-        <hr>
-
-        <!-- ========== 7. TABLES ========== -->
-        <section id="tables">
-            <h2>6. Tables</h2>
-            <table border="1">
-                <caption>Student Marks</caption>   <!-- the table title -->
-                <thead>                             <!-- the header part -->
-                    <tr>                            <!-- tr = table row -->
-                        <th>Name</th>               <!-- th = header cell (bold) -->
-                        <th>Subject</th>
-                        <th>Marks</th>
-                    </tr>
-                </thead>
-                <tbody>                             <!-- the main data -->
-                    <tr>
-                        <td>Ali</td>                <!-- td = normal cell -->
-                        <td>Math</td>
-                        <td>85</td>
-                    </tr>
-                    <tr>
-                        <td>Sara</td>
-                        <td>English</td>
-                        <td>92</td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">Two cells merged (colspan)</td>
-                        <td>77</td>
-                    </tr>
-                </tbody>
-                <tfoot>                             <!-- the footer part -->
-                    <tr>
-                        <td colspan="2">Total</td>
-                        <td>254</td>
-                    </tr>
-                </tfoot>
-            </table>
-        </section>
-
-        <hr>
-
-        <!-- ========== 8. FORMS ========== -->
-        <section id="forms">
-            <h2>7. Forms</h2>
-            <!-- action = where the data is sent. "#" means nowhere, for practice -->
-            <form action="#" method="post">
-
-                <fieldset>                          <!-- draws a box around a group of fields -->
-                    <legend>Personal Info</legend>  <!-- the title of the box -->
-
-                    <!-- label "for" must match the input "id". Clicking the label focuses the input -->
-                    <label for="name">Name:</label>
-                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
-                    <br><br>
-
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" placeholder="you@example.com">
-                    <br><br>
-
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password">
-                    <br><br>
-
-                    <label for="age">Age:</label>
-                    <input type="number" id="age" name="age" min="1" max="100">
-                    <br><br>
-
-                    <label for="dob">Date of birth:</label>
-                    <input type="date" id="dob" name="dob">
-                    <br><br>
-
-                    <label for="color">Favorite color:</label>
-                    <input type="color" id="color" name="color">
-                    <br><br>
-
-                    <label for="level">Skill level:</label>
-                    <input type="range" id="level" name="level" min="0" max="10">
-                    <br><br>
-
-                    <label for="photo">Upload a photo:</label>
-                    <input type="file" id="photo" name="photo">
-                </fieldset>
-
-                <fieldset>
-                    <legend>Choices</legend>
-
-                    <p>Gender (radio: choose only ONE):</p>
-                    <input type="radio" id="male" name="gender" value="male">
-                    <label for="male">Male</label>
-                    <input type="radio" id="female" name="gender" value="female">
-                    <label for="female">Female</label>
-
-                    <p>Skills (checkbox: choose MANY):</p>
-                    <input type="checkbox" id="html" name="skills" value="html">
-                    <label for="html">HTML</label>
-                    <input type="checkbox" id="css" name="skills" value="css">
-                    <label for="css">CSS</label>
-                    <br><br>
-
-                    <label for="city">City (select = dropdown):</label>
-                    <select id="city" name="city">
-                        <option value="">-- choose --</option>
-                        <option value="karachi">Karachi</option>
-                        <option value="lahore">Lahore</option>
-                        <option value="islamabad">Islamabad</option>
-                    </select>
-                    <br><br>
-
-                    <label for="message">Message (textarea = big text box):</label><br>
-                    <textarea id="message" name="message" rows="4" cols="40" placeholder="Write something..."></textarea>
-                </fieldset>
-
-                <br>
-                <button type="submit">Submit</button>   <!-- sends the form -->
-                <button type="reset">Reset</button>     <!-- clears the form -->
-            </form>
-        </section>
-
-        <hr>
-
-        <!-- ========== 9. MEDIA ========== -->
-        <section id="media">
-            <h2>8. Audio, Video, and iframe</h2>
-
-            <h3>Video</h3>
-            <!-- controls = show play/pause buttons -->
-            <video width="320" controls>
-                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                Your browser does not support video.
-            </video>
-
-            <h3>Audio</h3>
-            <audio controls>
-                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
-                Your browser does not support audio.
-            </audio>
-
-            <h3>iframe (a small web page inside your page)</h3>
-            <iframe srcdoc="<h3>Hello from inside an iframe!</h3>" width="300" height="100" title="Example iframe"></iframe>
-        </section>
-
-        <hr>
-
-        <!-- ========== 10. OTHER USEFUL ELEMENTS ========== -->
-        <section id="other">
-            <h2>9. Other Useful Elements</h2>
-
-            <h3>details and summary (click to open and close)</h3>
-            <details>
-                <summary>Click me!</summary>
-                <p>This text was hidden. Nice, right? 🎉</p>
-            </details>
-
-            <h3>progress and meter</h3>
-            <label for="download">Download:</label>
-            <progress id="download" value="70" max="100">70%</progress>
-            <br>
-            <label for="battery">Battery:</label>
-            <meter id="battery" value="0.3" min="0" max="1">30%</meter>
-
-            <h3>div: a box for grouping content (we'll style it with CSS later)</h3>
-            <div>
-                <p>I am a paragraph inside a div.</p>
+    <main>
+        <section class="hero section-wrap" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="status-dot"></span> FULL STACK INTERN <span class="eyebrow-divider">/</span> ZEEZTECH</p>
+                <h1>Building for<br>the <span class="accent-text">next click.</span></h1>
+                <p class="hero-intro">Hey, I’m Haseeb — a Computer Science graduate who enjoys turning ideas into thoughtful, useful web experiences.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+                    <a class="text-link" href="#about">A little about me <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="hero-note"><span class="note-line"></span><span>Curious by nature. Building one project at a time.</span></div>
             </div>
 
-            <h3>article and aside</h3>
-            <article>                       <!-- content that makes sense on its own, like a blog post -->
-                <h4>My First Blog Post</h4>
-                <p>Today I learned many HTML elements!</p>
-            </article>
-            <aside>                         <!-- side content, like a sidebar -->
-                <p>Tip: practice every day for 30 minutes.</p>
-            </aside>
+            <div class="hero-art">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="art-label label-top">A LITTLE ABOUT ME</div>
+                <figure class="portrait-frame">
+                    <img class="portrait-image" src="assets/haseeb.jpeg" alt="Haseeb wearing a burgundy suit at an evening event" fetchpriority="high">
+                    <figcaption class="portrait-caption"><span>HASEEB</span><span>COMPUTER SCIENCE GRADUATE</span></figcaption>
+                </figure>
+                <div class="floating-chip"><span class="chip-icon">✳</span><span><b>Zeeztech</b><small>FULL STACK INTERN</small></span></div>
+            </div>
+
+            <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
         </section>
 
+        <section class="about section-wrap section-pad" id="about">
+            <div class="section-heading">
+                <p class="eyebrow">01 / THE PERSON BEHIND THE SCREEN</p>
+                <h2>Code with curiosity.<br><span class="muted-heading">Grow with every build.</span></h2>
+            </div>
+            <div class="about-grid">
+                <p class="about-lead">I’m a Computer Science graduate from Shadaan, currently learning and building as a Full Stack Intern at Zeeztech.</p>
+                <div class="about-detail">
+                    <p>I like figuring out how all the pieces of a website fit together — from the first visual idea to the details that make an experience feel clear and easy to use. My e-commerce project gave me a chance to put that into practice.</p>
+                    <div class="skill-list" aria-label="Technologies used">
+                        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Full Stack Development</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="experience section-wrap section-pad" id="experience">
+            <div class="section-heading compact-heading">
+                <p class="eyebrow">02 / LEARNING IN THE REAL WORLD</p>
+                <h2>A journey in progress<span class="accent-text">.</span></h2>
+            </div>
+            <div class="journey-list">
+                <article class="journey-item">
+                    <span class="journey-index">01</span>
+                    <div><h3>Full Stack Intern <span>— Zeeztech</span></h3><p>Building practical skills across the web development process and learning with a team.</p></div>
+                    <span class="journey-status"><i></i> CURRENT</span>
+                </article>
+                <article class="journey-item">
+                    <span class="journey-index">02</span>
+                    <div><h3>Computer Science &amp; Engineering <span>— Shadaan</span></h3><p>Completed my engineering degree and built a foundation in computer science.</p></div>
+                    <span class="journey-status">EDUCATION</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="projects section-wrap section-pad" id="projects">
+            <div class="section-heading compact-heading project-heading">
+                <div><p class="eyebrow">03 / A PROJECT I’M PROUD OF</p><h2>Made to be explored<span class="accent-text">.</span></h2></div>
+                <span class="project-count">01 PROJECT</span>
+            </div>
+            <article class="project-card">
+                <a class="project-visual" href="shop/index.html" aria-label="Explore the Iconic Fashion e-commerce project">
+                    <div class="project-visual-top"><span>FEATURED PROJECT</span><span>E-COMMERCE　↗</span></div>
+                    <div class="project-brand">Iconic<br><em>Fashion</em><span class="brand-star">✳</span></div>
+                    <div class="project-orb orb-large"></div><div class="project-orb orb-small"></div>
+                    <div class="project-product product-one"></div><div class="project-product product-two"></div><div class="project-product product-three"></div>
+                    <span class="visual-caption">STYLE, YOUR WAY.</span>
+                    <span class="visual-arrow" aria-hidden="true">↗</span>
+                </a>
+                <div class="project-info">
+                    <div class="project-title-row"><span class="project-number">01</span><h3>Iconic Fashion</h3></div>
+                    <p>An e-commerce storefront for browsing fashion essentials. Explore category filters, product search, a wishlist, and a working cart.</p>
+                    <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a class="project-link" href="shop/index.html">Visit the project <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        </section>
+
+        <section class="contact section-wrap" id="contact">
+            <p class="eyebrow">04 / GET IN TOUCH</p>
+            <div class="contact-content">
+                <h2>Have a project?<br><span class="accent-text">Let’s talk.</span></h2>
+                <div class="contact-side">
+                    <p>Have a question or want to talk about web development? Reach out by email or browse my work on GitHub.</p>
+                    <div class="contact-actions">
+                        <a class="button button-primary" href="mailto:syedhaseeb733@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+                        <a class="text-link contact-phone" href="tel:+917386665041">Call +91 7386665041</a>
+                        <a class="text-link contact-github" href="https://github.com/syedhaseeb2004" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-decoration" aria-hidden="true">h<span>.</span></div>
+        </section>
     </main>
 
-    <!-- ========== FOOTER ========== -->
-    <footer>                                    <!-- bottom of the page -->
-        <p>&copy; 2026 Haseeb. Made while learning HTML.</p>
+    <footer class="site-footer section-wrap">
+        <a class="wordmark" href="#home" aria-label="Back to top">h<span>.</span></a>
+        <p>Designed &amp; built by Haseeb</p>
+        <a class="back-top" href="#home">BACK TO TOP ↑</a>
     </footer>
-
 </body>
 </html>

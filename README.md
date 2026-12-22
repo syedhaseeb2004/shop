@@ -1,18 +1,15 @@
-# Iconic Fashion + Web Development Practice
+# Haseeb — Portfolio
 
-My code from learning **HTML, CSS and JavaScript** from the beginning.
+A personal portfolio built with **HTML, CSS and JavaScript**. It introduces Haseeb, a Computer Science & Engineering graduate from Shadaan and Full Stack Intern at Zeeztech, and features the Iconic Fashion e-commerce project.
 
-**Live shop:** https://syedhaseeb2004.github.io/shop/
+## Featured project
 
-## What's inside
+[`shop/`](shop/) is an online fashion storefront with product search, category filters, a wishlist and a shopping cart. Its source and setup notes are in [shop/README.md](shop/README.md).
 
-| Folder / file | What it is |
-|---|---|
-| [`shop/`](shop/) | **Iconic Fashion**: an online fashion shop with a cart, search, category filters, a slideshow and likes. See [shop/README.md](shop/README.md). |
-| `index.html` | HTML practice: almost every common HTML element, with comments explaining each one |
-| `style.css` | CSS practice: my first CSS rules |
-| `script.js` | JavaScript practice: variables, math and the console |
+## Run locally
 
-## How to run
+Open `index.html` in a browser. No installation is needed.
 
-Download the files and open any `index.html` in your browser. No installation needed.
+## Publish
+
+The GitHub Pages workflow publishes the portfolio and the `shop/` project together.

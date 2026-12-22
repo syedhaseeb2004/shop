@@ -1,20 +1,40 @@
-alert("Hello!  javascript is working!");
-console.log("Hello!  from the console!");  
-let name = "Haseeb";
-let age = 20;
-let isStudent = true;
+document.documentElement.classList.add("js-ready");
 
-console.log(name);
-console.log(age);
-console.log(isStudent);
-let a = 10;
-let b = 3;
+const menuToggle = document.querySelector(".menu-toggle");
+const siteNav = document.querySelector(".site-nav");
 
-console.log(a + b);   // 13
-console.log(a - b);   // 7
-console.log(a * b);   // 30  (* means multiply)
-console.log(a / b);   // 3.333...
-// comment
-console.log("Hello " + name);      // Hello Haseeb
-console.log(`Hello ${name}!`);     // Hello Haseeb!
-s
+menuToggle.addEventListener("click", function () {
+    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+    siteNav.classList.toggle("is-open", !isExpanded);
+});
+
+siteNav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+        menuToggle.setAttribute("aria-expanded", "false");
+        siteNav.classList.remove("is-open");
+    });
+});
+
+const revealItems = document.querySelectorAll(
+    ".section-heading, .about-grid, .journey-item, .project-card, .contact-content"
+);
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach(function (item) {
+        revealObserver.observe(item);
+    });
+} else {
+    revealItems.forEach(function (item) {
+        item.classList.add("is-visible");
+    });
+}
